@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Le GEO ou la propagation d'une idée</title>
+    <title>Le Géo et la propagation d'une idée</title>
     <style>
         :root {
             --groupama-green: #008D36;
@@ -13,7 +13,6 @@
             --gray-light: #f0f0f0;
         }
 
-        /* Verrouillage de la page pour éviter le scroll global */
         html, body {
             height: 100%;
             margin: 0;
@@ -28,7 +27,6 @@
             flex-direction: column;
         }
 
-        /* Header ultra-fin */
         header {
             flex: 0 0 auto;
             background-color: var(--white);
@@ -46,7 +44,6 @@
             font-weight: 400;
         }
 
-        /* Barre d'onglets compacte */
         .tabs-container {
             flex: 0 0 auto;
             display: flex;
@@ -60,8 +57,8 @@
             background-color: var(--gray-light);
             border: none;
             cursor: pointer;
-            padding: 8px 30px;
-            font-size: 0.8rem;
+            padding: 8px 40px;
+            font-size: 0.9rem;
             font-weight: bold;
             color: #888;
             transition: 0.2s;
@@ -74,7 +71,6 @@
             color: white;
         }
 
-        /* Zone d'affichage : elle prend TOUT le reste de l'écran */
         main {
             flex: 1 1 auto;
             position: relative;
@@ -85,20 +81,18 @@
         .tab-content {
             display: none;
             width: 100%;
-            height: 100%; /* Prend 100% de l'espace restant */
+            height: 100%;
         }
 
         .tab-content.active {
             display: block;
         }
 
-        /* Conteneur Flourish forcé à la taille du parent */
         .viz-container {
             width: 100%;
             height: 100%;
         }
 
-        /* On force l'embed Flourish à remplir le conteneur */
         .flourish-embed {
             height: 100% !important;
         }
@@ -124,12 +118,13 @@
     </header>
 
     <div class="tabs-container">
-        <button class="tab-button active" onclick="openTab(event, 'avant')">SITUATION AVANT</button>
-        <button class="tab-button" onclick="openTab(event, 'apres')">SITUATION APRÈS</button>
+        <button class="tab-button active" onclick="openTab(event, 'tab1')">1</button>
+        <button class="tab-button" onclick="openTab(event, 'tab2')">2</button>
+        <button class="tab-button" onclick="openTab(event, 'tab3')">3</button>
     </div>
 
     <main>
-        <div id="avant" class="tab-content active">
+        <div id="tab1" class="tab-content active">
             <div class="viz-container">
                 <div class="flourish-embed flourish-sankey" data-src="visualisation/27432824" data-height="100%">
                     <script src="https://public.flourish.studio/resources/embed.js"></script>
@@ -137,9 +132,17 @@
             </div>
         </div>
 
-        <div id="apres" class="tab-content">
+        <div id="tab2" class="tab-content">
             <div class="viz-container">
                 <div class="flourish-embed flourish-sankey" data-src="visualisation/27433030" data-height="100%">
+                    <script src="https://public.flourish.studio/resources/embed.js"></script>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab3" class="tab-content">
+            <div class="viz-container">
+                <div class="flourish-embed flourish-sankey" data-src="visualisation/27445136" data-height="100%">
                     <script src="https://public.flourish.studio/resources/embed.js"></script>
                 </div>
             </div>
@@ -164,7 +167,7 @@
             document.getElementById(tabName).style.display = "block";
             evt.currentTarget.className += " active";
             
-            // Indispensable pour que Flourish recalcule la hauteur au changement d'onglet
+            // Force Flourish à recalculer les dimensions
             window.dispatchEvent(new Event('resize'));
         }
     </script>
